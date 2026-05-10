@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRIP CULTURE — Premium Streetwear Sneakers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --blk:#0a0a0a;--red:#e01c2e;--red2:#ff2d42;--wht:#ffffff;
+    --gry:#161616;--gry2:#1e1e1e;--gry3:#2a2a2a;--txt2:#888;--txt3:#555;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--blk);color:var(--wht);font-family:'Inter',sans-serif;overflow-x:hidden}
+  .bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:0.02em}
+
+  /* NAV */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 3rem;border-bottom:1px solid #1a1a1a;position:sticky;top:0;background:rgba(10,10,10,0.96);backdrop-filter:blur(12px);z-index:100}
+  .logo{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:0.15em;color:var(--wht);text-decoration:none}
+  .logo span{color:var(--red)}
+  .nav-links{display:flex;gap:2.5rem;list-style:none}
+  .nav-links a{color:var(--txt2);text-decoration:none;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;transition:color 0.2s}
+  .nav-links a:hover{color:var(--wht)}
+  .nav-right{display:flex;align-items:center;gap:1.2rem}
+  .nav-icon{background:none;border:none;color:var(--txt2);cursor:pointer;font-size:1.1rem;transition:color 0.2s;padding:4px}
+  .nav-icon:hover{color:var(--wht)}
+  .cart-btn{background:var(--red);color:var(--wht);border:none;padding:0.55rem 1.4rem;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:background 0.2s;font-family:'Inter',sans-serif}
+  .cart-btn:hover{background:var(--red2)}
+
+  /* HERO */
+  .hero{position:relative;min-height:95vh;display:flex;align-items:flex-end;overflow:hidden;padding:0}
+  .hero-bg-img{position:absolute;inset:0;background:#0a0a0a;z-index:0}
+  .hero-bg-img::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(4,4,4,0.96) 0%,rgba(4,4,4,0.82) 40%,rgba(4,4,4,0.3) 70%,rgba(4,4,4,0.05) 100%)}
+  .hero-grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.012) 1px,transparent 1px);background-size:60px 60px;z-index:1}
+  .red-bar{position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--red);z-index:3}
+  .hero-content{position:relative;z-index:3;max-width:820px;padding:0 3rem 5rem;width:100%}
+  .hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:0.66rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:1.6rem}
+  .hero-tag::before{content:'';display:inline-block;width:28px;height:1px;background:var(--red)}
+  .hero-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.5rem,12vw,10.5rem);line-height:0.88;letter-spacing:0.01em;margin-bottom:1.4rem;color:var(--wht)}
+  .hero-sub{font-size:0.88rem;color:rgba(255,255,255,0.5);line-height:1.8;max-width:400px;margin-bottom:2.8rem;font-weight:300}
+  .hero-actions{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+  .btn-primary{background:var(--red);color:var(--wht);border:none;padding:1rem 2.8rem;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif}
+  .btn-primary:hover{background:var(--red2);transform:translateY(-2px)}
+  .btn-ghost{background:none;color:var(--wht);border:1px solid rgba(255,255,255,0.2);padding:1rem 2.2rem;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:500;cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif}
+  .btn-ghost:hover{border-color:var(--wht);background:rgba(255,255,255,0.04)}
+  .hero-stats{display:flex;gap:3.5rem;margin-top:4rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.08);flex-wrap:wrap}
+  .stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:0.05em;color:var(--wht)}
+  .stat-num span{color:var(--red)}
+  .stat-lbl{font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-top:3px}
+
+  /* GLITCH TEXT — RED base with cyan + white ghost layers */
+  .glitch-wrap{display:inline-block;position:relative;color:var(--red)}
+  .glitch-r,.glitch-g{position:absolute;top:0;left:0;width:100%;font-family:'Bebas Neue',sans-serif;font-size:inherit;letter-spacing:inherit;line-height:inherit;pointer-events:none;white-space:nowrap}
+  .glitch-r{color:#ff6070;animation:glitch-r 2.2s infinite linear;opacity:0.9}
+  .glitch-g{color:#ffffff;animation:glitch-g 1.9s infinite linear;opacity:0.55}
+  @keyframes glitch-r{
+    0%,89%,100%{clip-path:inset(100% 0 0 0);transform:translate(0,0)}
+    90%{clip-path:inset(40% 0 50% 0);transform:translate(-4px,0) skewX(-2deg)}
+    91%{clip-path:inset(10% 0 80% 0);transform:translate(4px,0) skewX(3deg)}
+    92%{clip-path:inset(70% 0 5% 0);transform:translate(-3px,0) skewX(-3deg)}
+    93%{clip-path:inset(30% 0 55% 0);transform:translate(5px,0) skewX(2deg)}
+    94%{clip-path:inset(80% 0 2% 0);transform:translate(-4px,0)}
+    95%{clip-path:inset(5% 0 88% 0);transform:translate(3px,0) skewX(-2deg)}
+    96%{clip-path:inset(55% 0 30% 0);transform:translate(-5px,0) skewX(3deg)}
+    97%{clip-path:inset(20% 0 68% 0);transform:translate(4px,0)}
+    98%{clip-path:inset(65% 0 18% 0);transform:translate(-3px,0) skewX(-2deg)}
+    99%{clip-path:inset(45% 0 42% 0);transform:translate(4px,0) skewX(2deg)}
+  }
+  @keyframes glitch-g{
+    0%,84%,100%{clip-path:inset(100% 0 0 0);transform:translate(0,0)}
+    85%{clip-path:inset(60% 0 20% 0);transform:translate(5px,0) skewX(2deg)}
+    86%{clip-path:inset(15% 0 72% 0);transform:translate(-4px,0) skewX(-3deg)}
+    87%{clip-path:inset(75% 0 8% 0);transform:translate(3px,0)}
+    88%{clip-path:inset(25% 0 62% 0);transform:translate(-5px,0) skewX(3deg)}
+    89%{clip-path:inset(85% 0 3% 0);transform:translate(4px,0) skewX(-2deg)}
+    90%{clip-path:inset(35% 0 52% 0);transform:translate(-3px,0)}
+    91%{clip-path:inset(50% 0 38% 0);transform:translate(5px,0) skewX(2deg)}
+    92%{clip-path:inset(10% 0 80% 0);transform:translate(-4px,0) skewX(-2deg)}
+    93%{clip-path:inset(68% 0 12% 0);transform:translate(3px,0)}
+    94%{clip-path:inset(0% 0 92% 0);transform:translate(-3px,0) skewX(-1deg)}
+  }
+
+  /* TICKER */
+  .ticker{background:var(--red);padding:0.65rem 0;overflow:hidden;white-space:nowrap}
+  .ticker-inner{display:inline-flex;animation:tick 20s linear infinite}
+  .ticker-item{font-family:'Bebas Neue',sans-serif;font-size:0.95rem;letter-spacing:0.2em;color:var(--wht);padding:0 2.5rem}
+  .ticker-dot{color:rgba(255,255,255,0.45)}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* SECTIONS */
+  .section{padding:5.5rem 3rem}
+  .section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:3rem}
+  .section-tag{font-size:0.66rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:0.6rem}
+  .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,5vw,4.5rem);letter-spacing:0.02em;line-height:1}
+  .see-all{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--txt2);text-decoration:none;font-weight:500;border-bottom:1px solid #333;padding-bottom:3px;cursor:pointer;transition:color 0.2s;background:none;border-top:none;border-left:none;border-right:none;font-family:'Inter',sans-serif}
+  .see-all:hover{color:var(--wht);border-bottom-color:var(--wht)}
+
+  /* PRODUCT GRID */
+  .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .product-card{background:transparent;position:relative;cursor:pointer;display:flex;flex-direction:column}
+  .card-badge{position:absolute;top:10px;left:10px;z-index:2;font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;padding:4px 10px}
+  .badge-new{background:var(--red);color:var(--wht)}
+  .badge-hot{background:var(--wht);color:var(--blk)}
+  .badge-sold{background:#444;color:#aaa}
+  .card-img-wrap{position:relative;width:100%;aspect-ratio:1/1;height:0;padding-bottom:100%;background:#1e1e1e;overflow:hidden;flex-shrink:0}
+  .card-img-wrap img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 0.4s ease}
+  .product-card:hover .card-img-wrap img{transform:scale(1.04)}
+  .card-body{padding:14px 0 0 0;flex:1;display:flex;flex-direction:column}
+  .card-brand{font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--txt3);margin-bottom:4px;font-weight:600}
+  .card-name{font-size:0.95rem;font-weight:700;color:var(--wht);margin-bottom:3px;line-height:1.3}
+  .card-colorway{font-size:0.75rem;color:var(--txt2);margin-bottom:12px}
+  .card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+  .card-price{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:0.05em;color:var(--wht);white-space:nowrap}
+  .card-price-old{font-size:0.72rem;color:var(--txt3);text-decoration:line-through;margin-left:6px}
+  .card-cta{background:var(--red);color:var(--wht);border:none;padding:0.5rem 1rem;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:700;cursor:pointer;white-space:nowrap;transition:background 0.2s;font-family:'Inter',sans-serif}
+  .card-cta:hover{background:var(--red2)}
+
+  /* BRAND PAGE */
+  #main-page{transition:opacity 0.35s ease}
+  #brand-page{transition:opacity 0.35s ease;min-height:100vh}
+  .brand-page-header{display:flex;align-items:center;justify-content:space-between;padding:1.4rem 3rem;border-bottom:1px solid #1a1a1a;position:sticky;top:0;background:rgba(10,10,10,0.97);backdrop-filter:blur(12px);z-index:100}
+  .brand-back-btn{display:flex;align-items:center;gap:0.6rem;background:none;border:1px solid #333;color:var(--txt2);padding:0.6rem 1.2rem;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif}
+  .brand-back-btn:hover{border-color:var(--wht);color:var(--wht)}
+  .brand-page-logo{height:40px;width:auto;max-width:120px;object-fit:contain;filter:brightness(0) invert(1)}
+  .brand-page-hero{padding:4rem 3rem 3rem;background:var(--gry);border-bottom:1px solid #1e1e1e;position:relative;overflow:hidden}
+  .brand-page-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(224,28,46,0.07) 0%,transparent 65%);pointer-events:none}
+  .brand-page-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.5rem,7vw,6rem);letter-spacing:0.02em;line-height:1;color:var(--wht)}
+
+  /* BRANDS */
+  .brands-section{padding:4rem 3rem;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a;background:var(--gry)}
+  .brands-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+  .brand-card{background:var(--gry2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.5rem 1.5rem;cursor:pointer;transition:background 0.25s,transform 0.2s;position:relative;overflow:hidden;gap:1.2rem}
+  .brand-card::after{content:'';position:absolute;inset:0;background:var(--red);opacity:0;transition:opacity 0.25s}
+  .brand-card:hover{background:var(--gry3);transform:translateY(-3px)}
+  .brand-card:hover::after{opacity:0.06}
+  .brand-card.active{border-bottom:3px solid var(--red)}
+  .brand-img{width:90px;height:45px;object-fit:contain;filter:brightness(0) invert(1);opacity:0.55;transition:opacity 0.25s}
+  .brand-card:hover .brand-img,.brand-card.active .brand-img{opacity:1}
+  .brand-name{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--txt3);font-weight:700;transition:color 0.25s}
+  .brand-card:hover .brand-name,.brand-card.active .brand-name{color:var(--red)}
+
+  /* FEATURES */
+  .features-wrap{padding:0 3rem 5.5rem}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;background:var(--gry3)}
+  .feature-item{background:var(--gry);padding:2.2rem;text-align:center;transition:background 0.2s}
+  .feature-item:hover{background:var(--gry2)}
+  .feature-icon{font-size:1.8rem;margin-bottom:1rem;display:block;color:var(--red)}
+  .feature-title{font-weight:700;font-size:0.8rem;letter-spacing:0.08em;margin-bottom:0.5rem;text-transform:uppercase;color:var(--wht)}
+  .feature-desc{font-size:0.76rem;color:var(--txt2);line-height:1.7}
+
+  /* FOOTER */
+  footer{padding:4.5rem 3rem 2rem;border-top:1px solid #1a1a1a}
+  .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3.5rem}
+  .footer-brand{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:0.15em;margin-bottom:1rem}
+  .footer-brand span{color:var(--red)}
+  .footer-desc{font-size:0.8rem;color:var(--txt2);line-height:1.8;max-width:300px}
+  .footer-col-title{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--wht);font-weight:700;margin-bottom:1.3rem}
+  .footer-links{list-style:none;display:flex;flex-direction:column;gap:0.75rem}
+  .footer-links a{font-size:0.8rem;color:var(--txt2);text-decoration:none;transition:color 0.2s}
+  .footer-links a:hover{color:var(--wht)}
+  .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:2rem;border-top:1px solid #1a1a1a;flex-wrap:wrap;gap:1rem}
+  .footer-copy{font-size:0.7rem;color:var(--txt3)}
+  .social-links{display:flex;gap:1.5rem}
+  .social-link{color:var(--txt3);text-decoration:none;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;transition:color 0.2s}
+  .social-link:hover{color:var(--red)}
+
+  /* CART SIDEBAR */
+  .cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:200;opacity:0;pointer-events:none;transition:opacity 0.3s;backdrop-filter:blur(4px)}
+  .cart-overlay.open{opacity:1;pointer-events:all}
+  .cart-sidebar{position:fixed;right:0;top:0;bottom:0;width:420px;max-width:100vw;background:var(--gry);z-index:201;transform:translateX(100%);transition:transform 0.35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+  .cart-sidebar.open{transform:translateX(0)}
+  .cart-header{display:flex;align-items:center;justify-content:space-between;padding:1.8rem 2rem;border-bottom:1px solid #222}
+  .cart-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.1em}
+  .cart-close{background:none;border:none;color:var(--txt2);cursor:pointer;font-size:1.3rem;padding:4px;transition:color 0.2s}
+  .cart-close:hover{color:var(--wht)}
+  .cart-items{flex:1;overflow-y:auto;padding:1.5rem 2rem}
+  .cart-item{display:flex;gap:1rem;padding:1.2rem 0;border-bottom:1px solid #1e1e1e;align-items:center}
+  .cart-item-img{width:70px;height:70px;background:var(--gry3);object-fit:cover;flex-shrink:0}
+  .cart-item-img-placeholder{width:70px;height:70px;background:var(--gry3);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:2rem}
+  .cart-item-info{flex:1}
+  .cart-item-brand{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--txt3);font-weight:600}
+  .cart-item-name{font-size:0.9rem;font-weight:700;color:var(--wht);margin:3px 0}
+  .cart-item-price{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--red)}
+  .cart-item-remove{background:none;border:none;color:var(--txt3);cursor:pointer;font-size:0.9rem;padding:4px;transition:color 0.2s}
+  .cart-item-remove:hover{color:var(--red)}
+  .cart-empty{text-align:center;padding:4rem 0;color:var(--txt3)}
+  .cart-empty-icon{font-size:3rem;display:block;margin-bottom:1rem}
+  .cart-empty p{font-size:0.85rem}
+  .cart-footer{padding:1.5rem 2rem;border-top:1px solid #222}
+  .cart-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem}
+  .cart-total-lbl{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--txt2)}
+  .cart-total-price{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:0.05em}
+  .checkout-btn{width:100%;background:var(--red);color:var(--wht);border:none;padding:1.1rem;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:background 0.2s;font-family:'Inter',sans-serif}
+  .checkout-btn:hover{background:var(--red2)}
+  .checkout-btn:disabled{background:#333;color:var(--txt3);cursor:not-allowed}
+
+  /* ORDER MODAL */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:300;opacity:0;pointer-events:none;transition:opacity 0.3s;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+  .modal-overlay.open{opacity:1;pointer-events:all}
+  .modal{background:var(--gry);width:500px;max-width:95vw;max-height:90vh;overflow-y:auto;position:relative;border-top:3px solid var(--red)}
+  .modal-header{padding:2rem 2rem 1.5rem;border-bottom:1px solid #222}
+  .modal-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:0.05em}
+  .modal-subtitle{font-size:0.78rem;color:var(--txt2);margin-top:5px}
+  .modal-close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:var(--txt2);cursor:pointer;font-size:1.2rem;transition:color 0.2s}
+  .modal-close:hover{color:var(--wht)}
+  .modal-body{padding:2rem}
+  .modal-order-summary{background:var(--gry3);padding:1rem 1.2rem;margin-bottom:1.8rem;border-left:3px solid var(--red)}
+  .modal-order-summary-title{font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--txt3);margin-bottom:0.6rem}
+  .modal-order-item{display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;color:var(--txt2);margin-bottom:4px}
+  .modal-order-item span:last-child{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--wht)}
+  .modal-total{display:flex;justify-content:space-between;align-items:center;margin-top:0.8rem;padding-top:0.8rem;border-top:1px solid #2a2a2a}
+  .modal-total-lbl{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--wht);font-weight:700}
+  .modal-total-price{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--red)}
+  .form-group{margin-bottom:1.3rem}
+  .form-label{display:block;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--txt2);font-weight:600;margin-bottom:0.5rem}
+  .form-input,.form-select{width:100%;background:#111;border:1px solid #2a2a2a;color:var(--wht);padding:0.85rem 1rem;font-size:0.85rem;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.2s;appearance:none}
+  .form-input:focus,.form-select:focus{border-color:var(--red)}
+  .form-input::placeholder{color:var(--txt3)}
+  .form-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;cursor:pointer}
+  .form-select option{background:#1e1e1e}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .submit-order-btn{width:100%;background:var(--red);color:var(--wht);border:none;padding:1.1rem;font-size:0.78rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif;margin-top:0.5rem;display:flex;align-items:center;justify-content:center;gap:10px}
+  .submit-order-btn:hover{background:var(--red2)}
+  .submit-order-btn:disabled{background:#333;color:var(--txt3);cursor:not-allowed}
+  .submit-order-btn .btn-spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:var(--wht);border-radius:50%;animation:spin 0.7s linear infinite;display:none}
+  .submit-order-btn.loading .btn-spinner{display:block}
+  .submit-order-btn.loading .btn-text{opacity:0.6}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* SUCCESS STATE */
+  .success-screen{display:none;text-align:center;padding:3rem 2rem}
+  .success-screen.show{display:block}
+  .modal-body.hidden{display:none}
+  .success-icon{font-size:4rem;display:block;margin-bottom:1.2rem}
+  .success-title{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:0.05em;color:var(--wht);margin-bottom:0.5rem}
+  .success-msg{font-size:0.85rem;color:var(--txt2);line-height:1.8;margin-bottom:2rem}
+  .success-close-btn{background:var(--red);color:var(--wht);border:none;padding:0.9rem 2.5rem;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:background 0.2s}
+  .success-close-btn:hover{background:var(--red2)}
+
+  /* CAROUSEL */
+  .carousel-wrap{position:relative;display:flex;align-items:stretch;gap:12px}
+  .carousel-track-wrap{overflow:hidden;flex:1;min-width:0}
+  .carousel-track{display:flex;gap:16px;transition:transform 0.55s cubic-bezier(0.77,0,0.175,1);will-change:transform}
+  .carousel-card{flex:0 0 280px;width:280px}
+  .carousel-card .card-img-wrap{aspect-ratio:unset;height:0;padding-bottom:100%}
+  .carousel-arrow{background:var(--gry2);border:1px solid #2a2a2a;color:var(--wht);width:52px;min-width:52px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.3rem;flex-shrink:0;transition:all 0.2s;z-index:2;position:relative;align-self:stretch}
+  .carousel-arrow:hover{background:var(--red);border-color:var(--red)}
+  .carousel-arrow:disabled{opacity:0.2;cursor:default}
+
+  /* BRAND CARDS - image background */
+  .brand-card{background-size:cover;background-position:center;background-color:var(--gry2);aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:transform 0.25s;position:relative;overflow:hidden;gap:1rem;padding:1.5rem}
+  .brand-card-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.62);transition:background 0.25s}
+  .brand-card:hover .brand-card-overlay{background:rgba(0,0,0,0.45)}
+  .brand-card:hover{transform:scale(1.02)}
+  .brand-img{width:90px;height:50px;object-fit:contain;filter:brightness(0) invert(1);opacity:0.9;transition:opacity 0.25s;position:relative;z-index:1}
+  .brand-card:hover .brand-img{opacity:1}
+  .brand-name{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.7);font-weight:700;position:relative;z-index:1;transition:color 0.25s}
+  .brand-card:hover .brand-name{color:var(--wht)}
+
+  /* BRAND PAGE HERO LOGO */
+  .brand-page-logo-hero{height:50px;width:auto;max-width:180px;object-fit:contain;filter:brightness(0) invert(1);opacity:0.9}
+
+  /* CONTACT / FOOTER */
+  .footer-contact-info{margin-top:1.2rem;display:flex;flex-direction:column;gap:0.6rem}
+  .footer-contact-item{display:flex;align-items:center;gap:0.6rem;font-size:0.82rem;color:var(--txt2)}
+  .footer-contact-item i{color:var(--red);font-size:1rem}
+  .footer-contact-item a{color:var(--txt2);text-decoration:none;transition:color 0.2s}
+  .footer-contact-item a:hover{color:var(--wht)}
+  .footer-socials{display:flex;gap:0.8rem;margin-top:1.5rem}
+  .social-icon-btn{width:42px;height:42px;background:var(--gry2);border:1px solid #2a2a2a;color:var(--txt2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;text-decoration:none;transition:all 0.2s}
+  .social-icon-btn:hover{background:var(--red);color:var(--wht);border-color:var(--red)}
+
+  /* BRAND PAGE GRID - 4 columns */
+  #brand-page-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  #all-drops-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  #brand-page-grid .card-cta,
+  #all-drops-grid .card-cta{opacity:1;transform:none}
+
+  /* RESPONSIVE */
+  @media(max-width:1100px){
+    .product-grid{grid-template-columns:repeat(3,1fr);gap:20px}
+    #brand-page-grid{grid-template-columns:repeat(2,1fr) !important;gap:16px !important}
+    #all-drops-grid{grid-template-columns:repeat(2,1fr) !important;gap:16px !important}
+  }
+  @media(max-width:900px){
+    nav{padding:1rem 1.5rem}
+    .nav-links{display:none}
+    .hero{min-height:80vh}
+    .hero-content{padding:0 1.5rem 3rem}
+    .section{padding:3.5rem 1.5rem}
+    .brands-section{padding:2.5rem 1.5rem}
+    .brands-grid{grid-template-columns:repeat(3,1fr)}
+    .features-wrap{padding:0 1.5rem 3.5rem}
+    .footer-top{grid-template-columns:1fr 1fr;gap:2rem}
+    footer{padding:3rem 1.5rem 1.5rem}
+    .hero-stats{gap:2rem}
+    .product-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+    #brand-page-grid{grid-template-columns:repeat(1,1fr) !important}
+    #all-drops-grid{grid-template-columns:repeat(1,1fr) !important}
+    .brand-page-header{padding:1rem 1.5rem}
+  }
+  @media(max-width:560px){
+    .footer-top{grid-template-columns:1fr}
+    .hero-h1{font-size:4rem}
+    .brands-grid{grid-template-columns:repeat(2,1fr)}
+    .product-grid{grid-template-columns:1fr 1fr;gap:12px}
+    #brand-page-grid{grid-template-columns:1fr 1fr !important}
+    #all-drops-grid{grid-template-columns:1fr 1fr !important}
+  }
+</style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <a class="logo bebas" href="#">DRIP<span>CULTURE</span></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="scrollToSection('all-products');return false">New Drops</a></li>
+    <li><a href="#" onclick="scrollToSection('brands-section');return false">Brands</a></li>
+    <li><a href="#" onclick="scrollToSection('contact-section');return false">Contact</a></li>
+    <li><a href="#" onclick="openGoogleMaps();return false"><i class="ti ti-map-pin" style="vertical-align:-2px;margin-right:4px"></i>Location</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" id="navCartBtn"><i class="ti ti-shopping-bag" style="margin-right:6px;vertical-align:-1px"></i>Bag (0)</button>
+  </div>
+</nav>
+
+<div id="main-page">
+
+<section class="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="red-bar"></div>
+  <div class="hero-content">
+    <p class="hero-tag">SS26 Collection — Now Live</p>
+    <h1 class="hero-h1">BUILT<br>FOR THE<br><span class="glitch-wrap">STREETS.<span class="glitch-r">STREETS.</span><span class="glitch-g">STREETS.</span></span></h1>
+    <p class="hero-sub">No replicas. No compromises. Only heat. Authenticated exclusives from the most coveted drops in sneaker culture — delivered to your door.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" id="shopDropBtn">Shop the Drop</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">12K<span>+</span></div><div class="stat-lbl">Verified Pairs</div></div>
+      <div><div class="stat-num">98<span>%</span></div><div class="stat-lbl">Auth Rate</div></div>
+      <div><div class="stat-num">48<span>H</span></div><div class="stat-lbl">Fast Dispatch</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-label="Latest announcements">
+  <div class="ticker-inner">
+    <span class="ticker-item">New Drop Alert</span><span class="ticker-item ticker-dot">◆</span>
+    <span class="ticker-item">Air Max 97 'Infrared'</span><span class="ticker-item ticker-dot">◆</span>
+    <span class="ticker-item">Yeezy 350 V2 'Onyx'</span><span class="ticker-item ticker-dot">◆</span>
+    <span class="ticker-item">Jordan 1 High OG 'Chicago'</span><span class="ticker-item ticker-dot">◆</span>
+    <span class="ticker-item">New Balance 9060 'Cream'</span><span class="ticker-item ticker-dot">◆</span>
+    <span class="ticker-item">100% Authenticated</span><span class="ticker-item ticker-dot">◆</span>
+    <span class="ticker-item">Free Shipping Over 5000 DA</span><span class="ticker-item ticker-dot">◆</span>
+    <span class="ticker-item">New Drop Alert</span><span class="ticker-item ticker-dot">◆</span>
+    <span class="ticker-item">Air Max 97 'Infrared'</span><span class="ticker-item ticker-dot">◆</span>
+    <span class="ticker-item">Yeezy 350 V2 'Onyx'</span><span class="ticker-item ticker-dot">◆</span>
+    <span class="ticker-item">Jordan 1 High OG 'Chicago'</span><span class="ticker-item ticker-dot">◆</span>
+    <span class="ticker-item">New Balance 9060 'Cream'</span><span class="ticker-item ticker-dot">◆</span>
+    <span class="ticker-item">100% Authenticated</span><span class="ticker-item ticker-dot">◆</span>
+    <span class="ticker-item">Free Shipping Over 5000 DA</span><span class="ticker-item ticker-dot">◆</span>
+  </div>
+</div>
+
+<section class="section" id="all-products" style="padding-bottom:3rem">
+  <div class="section-header">
+    <div>
+      <p class="section-tag">Latest Arrivals</p>
+      <h2 class="section-title">NEW DROPS</h2>
+    </div>
+    <button class="see-all" id="viewAllBtn">View All <i class="ti ti-arrow-right" style="vertical-align:-2px;margin-left:4px"></i></button>
+  </div>
+  <div class="carousel-wrap">
+    <button class="carousel-arrow carousel-prev" id="carouselPrev"><i class="ti ti-chevron-left"></i></button>
+    <div class="carousel-track-wrap">
+      <div class="carousel-track" id="carouselTrack">
+
+        <!-- ===== NIKE ===== -->
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-new">New</span>
+          <div class="card-img-wrap"><img src="https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/adc50e27-97e8-4771-9f25-ca095eab5165/AIR+MAX+95+S+%28PS%29.png" alt="Nike Air Max 95 BB"></div>
+          <div class="card-body">
+            <div class="card-brand">Nike</div>
+            <div class="card-name">Air Max 95 BB</div>
+            <div class="card-colorway">Black / White</div>
+            <div class="card-bottom"><div><span class="card-price">8,500 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-hot">Hot</span>
+          <div class="card-img-wrap"><img src="https://static.nike.com/a/images/t_web_pdp_936_v2/f_auto,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/08a43894-8cc4-4d3b-983e-048c79642197/WMNS+AIR+MAX+PLUS.png" alt="Nike Air Max Plus"></div>
+          <div class="card-body">
+            <div class="card-brand">Nike</div>
+            <div class="card-name">Air Max Plus</div>
+            <div class="card-colorway">Women's</div>
+            <div class="card-bottom"><div><span class="card-price">9,000 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <div class="card-img-wrap"><img src="https://static.ftshp.digital/img/p/1/6/5/8/3/4/1/1658341-full_product.jpg" alt="Nike"></div>
+          <div class="card-body">
+            <div class="card-brand">Nike</div>
+            <div class="card-name">Air Max</div>
+            <div class="card-colorway">Premium</div>
+            <div class="card-bottom"><div><span class="card-price">9,500 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-new">New</span>
+          <div class="card-img-wrap"><img src="https://static.nike.com/a/images/t_web_pdp_936_v2/f_auto/29a37c3e-61d1-44ee-920d-c75f68c78107/NIKE+AIR+MAX+95+OG.png" alt="Nike Air Max 95 OG"></div>
+          <div class="card-body">
+            <div class="card-brand">Nike</div>
+            <div class="card-name">Air Max 95 OG</div>
+            <div class="card-colorway">Original</div>
+            <div class="card-bottom"><div><span class="card-price">10,000 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <div class="card-img-wrap"><img src="https://d2ob0iztsaxy5v.cloudfront.net/product/345801/3458018660_zm.jpg" alt="Nike"></div>
+          <div class="card-body">
+            <div class="card-brand">Nike</div>
+            <div class="card-name">Air Max</div>
+            <div class="card-colorway">Grey / White</div>
+            <div class="card-bottom"><div><span class="card-price">9,000 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-hot">Hot</span>
+          <div class="card-img-wrap"><img src="https://cdn.media.amplience.net/i/frasersdev/27198501_o.jpg?v=20240417082012" alt="Nike"></div>
+          <div class="card-body">
+            <div class="card-brand">Nike</div>
+            <div class="card-name">Air Max</div>
+            <div class="card-colorway">White / Multi</div>
+            <div class="card-bottom"><div><span class="card-price">9,500 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-new">New</span>
+          <div class="card-img-wrap"><img src="https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/adc50e27-97e8-4771-9f25-ca095eab5165/AIR+MAX+95+S+%28PS%29.png" alt="Nike Air Max 95 PS"></div>
+          <div class="card-body">
+            <div class="card-brand">Nike</div>
+            <div class="card-name">Air Max 95</div>
+            <div class="card-colorway">PS Edition</div>
+            <div class="card-bottom"><div><span class="card-price">8,000 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <div class="card-img-wrap"><img src="https://media.jdsports.com/i/finishline/IR0196_010_P1?bg=rgb%28237%2C237%2C237%29&fmt=auto&w=1600&h=1600" alt="Nike"></div>
+          <div class="card-body">
+            <div class="card-brand">Nike</div>
+            <div class="card-name">Nike Running</div>
+            <div class="card-colorway">Black / Grey</div>
+            <div class="card-bottom"><div><span class="card-price">9,000 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-new">New</span>
+          <div class="card-img-wrap"><img src="https://gbny.com/cdn/shop/files/AURORA_HM4740-008_PHSLH000-2000.jpg?v=1766096197&width=2048" alt="Nike Aurora"></div>
+          <div class="card-body">
+            <div class="card-brand">Nike</div>
+            <div class="card-name">Aurora</div>
+            <div class="card-colorway">Black / Multi</div>
+            <div class="card-bottom"><div><span class="card-price">10,500 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-hot">Hot</span>
+          <div class="card-img-wrap"><img src="https://uptherestore.com/cdn/shop/files/nike-womens-air-jordan-1-retro-hi-og-varisty-red-black-white-metallic-red-1_1160x.jpg?v=1747614165" alt="Air Jordan 1 Retro Hi OG"></div>
+          <div class="card-body">
+            <div class="card-brand">Nike</div>
+            <div class="card-name">Air Jordan 1 Retro Hi OG</div>
+            <div class="card-colorway">Varsity Red / Black / White</div>
+            <div class="card-bottom"><div><span class="card-price">13,000 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+
+        <!-- ===== DIOR ===== -->
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-new">New</span>
+          <div class="card-img-wrap"><img src="https://assets.christiandior.com/is/image/diorprod/3SN365ADJH810_SBG_E02?$r9x10_raw$&crop=0,0,4000,5000&wid=1024&hei=1107&scale=0.5535&bfc=on&qlt=85" alt="Dior" style="object-position:center 25%;"></div>
+          <div class="card-body">
+            <div class="card-brand">Dior</div>
+            <div class="card-name">B57 Low-Top</div>
+            <div class="card-colorway">Oblique / Beige</div>
+            <div class="card-bottom"><div><span class="card-price">14,000 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-hot">Hot</span>
+          <div class="card-img-wrap"><img src="https://assets.christiandior.com/is/image/diorprod/3SN352ACLH968_SBG_E02-6?$r9x10_raw$&crop=0,0,4000,5000&wid=1024&hei=1107&scale=0.5535&bfc=on&qlt=85" alt="Dior B57 Mid" style="object-position:center 25%;"></div>
+          <div class="card-body">
+            <div class="card-brand">Dior</div>
+            <div class="card-name">B57 Mid-Top</div>
+            <div class="card-colorway">White / Dior Grey</div>
+            <div class="card-bottom"><div><span class="card-price">15,000 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <div class="card-img-wrap"><img src="https://assets.christiandior.com/is/image/diorprod/3SN279ZRDH868_SBG_E02?$r9x10_raw$&crop=0,0,4000,5000&wid=1024&hei=1107&scale=0.5535&bfc=on&qlt=85" alt="Dior B79" style="object-position:center 25%;"></div>
+          <div class="card-body">
+            <div class="card-brand">Dior</div>
+            <div class="card-name">B79 Low</div>
+            <div class="card-colorway">Black / Dior Oblique</div>
+            <div class="card-bottom"><div><span class="card-price">14,500 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-new">New</span>
+          <div class="card-img-wrap"><img src="https://assets.christiandior.com/is/image/diorprod/3SN279ZRFH900_SBG_E02-1?$r9x10_raw$&crop=0,0,4000,5000&wid=1024&hei=1107&scale=0.5535&bfc=on&qlt=85" alt="Dior B79" style="object-position:center 25%;"></div>
+          <div class="card-body">
+            <div class="card-brand">Dior</div>
+            <div class="card-name">B79 Low</div>
+            <div class="card-colorway">White / Dior Oblique</div>
+            <div class="card-bottom"><div><span class="card-price">14,500 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+
+        <!-- ===== VANS ===== -->
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-new">New</span>
+          <div class="card-img-wrap"><img src="https://assets.vans.eu/images/t_img/c_fill,g_center,f_auto,h_815,e_unsharp_mask:100,w_652/dpr_2.0/v1751995887/VN0000T8BMX-HERO/Old-Skool-Wide-Fit-Shoes-VANS-Black-HERO.jpg" alt="Vans Old Skool Wide"></div>
+          <div class="card-body">
+            <div class="card-brand">Vans</div>
+            <div class="card-name">Old Skool Wide Fit</div>
+            <div class="card-colorway">Black / White</div>
+            <div class="card-bottom"><div><span class="card-price">6,500 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <div class="card-img-wrap"><img src="https://assets.vans.eu/images/t_img/c_fill,g_center,f_auto,h_815,e_unsharp_mask:100,w_652/dpr_2.0/v1759476864/VN000D60BLK-HERO/MTE-UltraRange-20-Rapidweld-Shoes-VANS-Black-HERO.jpg" alt="Vans UltraRange"></div>
+          <div class="card-body">
+            <div class="card-brand">Vans</div>
+            <div class="card-name">MTE UltraRange 2.0</div>
+            <div class="card-colorway">Black</div>
+            <div class="card-bottom"><div><span class="card-price">7,500 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-hot">Hot</span>
+          <div class="card-img-wrap"><img src="https://assets.vans.eu/images/t_img/c_fill,g_center,f_auto,h_815,e_unsharp_mask:100,w_652/dpr_2.0/v1751997574/VN0A5FCBY28-HERO/Skate-Old-Skool-Shoes-VANS-Black-HERO.jpg" alt="Vans Skate Old Skool"></div>
+          <div class="card-body">
+            <div class="card-brand">Vans</div>
+            <div class="card-name">Skate Old Skool</div>
+            <div class="card-colorway">Black / White</div>
+            <div class="card-bottom"><div><span class="card-price">6,800 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <div class="card-img-wrap"><img src="https://assets.vans.eu/images/t_img/c_fill,g_center,f_auto,h_815,e_unsharp_mask:100,w_652/dpr_2.0/v1751996726/VN000EE3W00-HERO/Authentic-Shoes-VANS-White-HERO.jpg" alt="Vans Authentic"></div>
+          <div class="card-body">
+            <div class="card-brand">Vans</div>
+            <div class="card-name">Authentic</div>
+            <div class="card-colorway">White</div>
+            <div class="card-bottom"><div><span class="card-price">5,500 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-new">New</span>
+          <div class="card-img-wrap"><img src="https://assets.vans.eu/images/t_img/c_fill,g_center,f_auto,h_815,e_unsharp_mask:100,w_652/dpr_2.0/v1751996220/VN000D3HBKA-HERO/Old-Skool-Shoes-VANS-Black-HERO.jpg" alt="Vans Old Skool"></div>
+          <div class="card-body">
+            <div class="card-brand">Vans</div>
+            <div class="card-name">Old Skool</div>
+            <div class="card-colorway">Black / White</div>
+            <div class="card-bottom"><div><span class="card-price">6,000 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+
+        <!-- ===== PUMA ===== -->
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-hot">Hot</span>
+          <div class="card-img-wrap"><img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_750,h_750/global/399781/07/sv01/fnd/PNA/fmt/png/Suede-Classic-Sneakers" alt="Puma Suede Classic"></div>
+          <div class="card-body">
+            <div class="card-brand">Puma</div>
+            <div class="card-name">Suede Classic</div>
+            <div class="card-colorway">Classic</div>
+            <div class="card-bottom"><div><span class="card-price">7,000 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <div class="card-img-wrap"><img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_750,h_750/global/313452/01/sv01/fnd/PNA/fmt/png/HALI-1-Smoke-Basketball-Shoes" alt="Puma Hali 1"></div>
+          <div class="card-body">
+            <div class="card-brand">Puma</div>
+            <div class="card-name">HALI 1 Smoke</div>
+            <div class="card-colorway">Basketball</div>
+            <div class="card-bottom"><div><span class="card-price">8,000 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-new">New</span>
+          <div class="card-img-wrap"><img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_750,h_750/global/379601/01/sv01/fnd/PNA/fmt/png/Voltaic-Evo-Men's-Shoes" alt="Puma Voltaic Evo"></div>
+          <div class="card-body">
+            <div class="card-brand">Puma</div>
+            <div class="card-name">Voltaic Evo</div>
+            <div class="card-colorway">Men's</div>
+            <div class="card-bottom"><div><span class="card-price">7,500 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <div class="card-img-wrap"><img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_750,h_750/global/374923/02/sv01/fnd/PNA/fmt/png/Basket-Classic-XXI-Sneakers" alt="Puma Basket Classic XXI"></div>
+          <div class="card-body">
+            <div class="card-brand">Puma</div>
+            <div class="card-name">Basket Classic XXI</div>
+            <div class="card-colorway">White / Black</div>
+            <div class="card-bottom"><div><span class="card-price">6,500 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-new">New</span>
+          <div class="card-img-wrap"><img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_750,h_750/global/310088/04/sv01/fnd/PNA/fmt/png/MagMax-NITRO%E2%84%A2-Men's-Road-Running-Shoes" alt="Puma MagMax NITRO"></div>
+          <div class="card-body">
+            <div class="card-brand">Puma</div>
+            <div class="card-name">MagMax NITRO</div>
+            <div class="card-colorway">Road Running</div>
+            <div class="card-bottom"><div><span class="card-price">8,500 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+
+        <!-- ===== ADIDAS ===== -->
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-new">New</span>
+          <div class="card-img-wrap"><img src="https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/c08d879a860f4599ad232fc899a69f36_9366/ADIZERO_EVO_SL_EXO_Shoes_White_KI4763_HM1.jpg" alt="Adidas Adizero EVO SL EXO"></div>
+          <div class="card-body">
+            <div class="card-brand">Adidas</div>
+            <div class="card-name">Adizero EVO SL EXO</div>
+            <div class="card-colorway">White</div>
+            <div class="card-bottom"><div><span class="card-price">10,000 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-hot">Hot</span>
+          <div class="card-img-wrap"><img src="https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/3bbecbdf584e40398446a8bf0117cf62_9366/Samba_OG_Shoes_White_B75806_01_00_standard.jpg" alt="Adidas Samba OG"></div>
+          <div class="card-body">
+            <div class="card-brand">Adidas</div>
+            <div class="card-name">Samba OG</div>
+            <div class="card-colorway">White / Core Black / Gum</div>
+            <div class="card-bottom"><div><span class="card-price">9,500 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-new">New</span>
+          <div class="card-img-wrap"><img src="https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/4dad5858b37e4019a2c928ad0306c373_9366/Adizero_EVO_SL_Shoes_Beige_KI6915_01_00_standard.jpg" alt="Adidas Adizero EVO SL"></div>
+          <div class="card-body">
+            <div class="card-brand">Adidas</div>
+            <div class="card-name">Adizero EVO SL</div>
+            <div class="card-colorway">Beige</div>
+            <div class="card-bottom"><div><span class="card-price">9,000 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <div class="card-img-wrap"><img src="https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/5643ea9848e94c1da869fd176bd19128_9366/Superstar_II_Shoes_White_IH8659_01_standard.jpg" alt="Adidas Superstar II"></div>
+          <div class="card-body">
+            <div class="card-brand">Adidas</div>
+            <div class="card-name">Superstar II</div>
+            <div class="card-colorway">White / Black</div>
+            <div class="card-bottom"><div><span class="card-price">8,500 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+
+        <!-- ===== NEW BALANCE ===== -->
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-new">New</span>
+          <div class="card-img-wrap"><img src="https://nb.scene7.com/is/image/NB/u2010753_nb_02_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440" alt="New Balance 2010"></div>
+          <div class="card-body">
+            <div class="card-brand">New Balance</div>
+            <div class="card-name">2010</div>
+            <div class="card-colorway">Grey / Multi</div>
+            <div class="card-bottom"><div><span class="card-price">9,000 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <div class="card-img-wrap"><img src="https://nb.scene7.com/is/image/NB/mr530ck_nb_02_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440" alt="New Balance 530"></div>
+          <div class="card-body">
+            <div class="card-brand">New Balance</div>
+            <div class="card-name">530</div>
+            <div class="card-colorway">Cream / Multi</div>
+            <div class="card-bottom"><div><span class="card-price">8,500 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-hot">Hot</span>
+          <div class="card-img-wrap"><img src="https://nb.scene7.com/is/image/NB/mr530asm_nb_02_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440" alt="New Balance 530"></div>
+          <div class="card-body">
+            <div class="card-brand">New Balance</div>
+            <div class="card-name">530</div>
+            <div class="card-colorway">Silver / Navy</div>
+            <div class="card-bottom"><div><span class="card-price">8,500 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-new">New</span>
+          <div class="card-img-wrap"><img src="https://nb.scene7.com/is/image/NB/u204l1kp_nb_02_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440" alt="New Balance 204L"></div>
+          <div class="card-body">
+            <div class="card-brand">New Balance</div>
+            <div class="card-name">204L</div>
+            <div class="card-colorway">Khaki / Beige</div>
+            <div class="card-bottom"><div><span class="card-price">8,000 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <div class="card-img-wrap"><img src="https://nb.scene7.com/is/image/NB/u20008lr_nb_02_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440" alt="New Balance 2000"></div>
+          <div class="card-body">
+            <div class="card-brand">New Balance</div>
+            <div class="card-name">2000</div>
+            <div class="card-colorway">Grey / White</div>
+            <div class="card-bottom"><div><span class="card-price">9,500 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-hot">Hot</span>
+          <div class="card-img-wrap"><img src="https://nb.scene7.com/is/image/NB/un1010y_nb_02_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440" alt="New Balance 1010"></div>
+          <div class="card-body">
+            <div class="card-brand">New Balance</div>
+            <div class="card-name">1010</div>
+            <div class="card-colorway">Yellow / Grey</div>
+            <div class="card-bottom"><div><span class="card-price">9,000 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+        <div class="product-card carousel-card">
+          <span class="card-badge badge-new">New</span>
+          <div class="card-img-wrap"><img src="https://nb.scene7.com/is/image/NB/ml574eve_nb_02_i?$pdpflexf2$&qlt=80&fmt=webp&wid=440&hei=440" alt="New Balance 574"></div>
+          <div class="card-body">
+            <div class="card-brand">New Balance</div>
+            <div class="card-name">574</div>
+            <div class="card-colorway">Evergreen</div>
+            <div class="card-bottom"><div><span class="card-price">8,000 DA</span></div><button class="card-cta">Add to Bag</button></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <button class="carousel-arrow carousel-next" id="carouselNext"><i class="ti ti-chevron-right"></i></button>
+  </div>
+</section>
+
+<!-- BRANDS SECTION -->
+<section class="brands-section" id="brands-section">
+  <div class="section-header" style="padding:0 0 2.5rem">
+    <div>
+      <p class="section-tag">Shop by Brand</p>
+      <h2 class="section-title">BRANDS</h2>
+    </div>
+  </div>
+  <div class="brands-grid">
+    <div class="brand-card" data-brand="nike" style="background-image:url('https://assets.promptbase.com/Images%2FqZLAtMT7oCbSNs3AwTKS%2Fresized%2F1736782487108w_800x800.webp?alt=media&token=ac9a5460-b18c-4122-83df-5fac0525137a')">
+      <div class="brand-card-overlay"></div>
+      <img src="https://cdn.freebiesupply.com/logos/thumbs/2x/nike-4-logo.png" alt="Nike" class="brand-img">
+      <span class="brand-name">Nike</span>
+    </div>
+    <div class="brand-card" data-brand="dior" style="background-image:url('https://assets.christiandior.com/is/image/diorprod/3SN272AEDH513_SBG_E02?$r9x10_raw$&crop=0,0,4000,5000&wid=600&hei=600')">
+      <div class="brand-card-overlay"></div>
+      <img src="https://cdn.freebiesupply.com/logos/large/2x/dior-logo-png-transparent.png" alt="Dior" class="brand-img">
+      <span class="brand-name">Dior</span>
+    </div>
+    <div class="brand-card" data-brand="vans" style="background-image:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80')">
+      <div class="brand-card-overlay"></div>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Vans-logo.svg/1280px-Vans-logo.svg.png" alt="Vans" class="brand-img">
+      <span class="brand-name">Vans</span>
+    </div>
+    <div class="brand-card" data-brand="puma" style="background-image:url('https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600&q=80')">
+      <div class="brand-card-overlay"></div>
+      <img src="https://static.vecteezy.com/system/resources/previews/019/909/585/non_2x/puma-transparent-puma-free-free-png.png" alt="Puma" class="brand-img">
+      <span class="brand-name">Puma</span>
+    </div>
+    <div class="brand-card" data-brand="adidas" style="background-image:url('https://assets.adidas.com/images/w_766,h_766,f_auto,q_auto,fl_lossy,c_fill,g_auto/ec595635a2994adea094a8bf0117ef1a_9366/Samba_OG_Shoes_White_B75806_02_standard_hover.jpg')">
+      <div class="brand-card-overlay"></div>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Adidas_logo.png" alt="Adidas" class="brand-img">
+      <span class="brand-name">Adidas</span>
+    </div>
+    <div class="brand-card" data-brand="newbalance" style="background-image:url('https://www.newbalance.com/dw/image/v2/AAGI_PRD/on/demandware.static/-/Library-Sites-NBUS-NBCA/default/dw8a494177/images/page-designer/2026/Grey_Days/NB10165_Comp_H_Image27_U9060GRY.jpg')">
+      <div class="brand-card-overlay"></div>
+      <img src="https://download.logo.wine/logo/New_Balance/New_Balance-Logo.wine.png" alt="New Balance" class="brand-img" style="width:110px">
+      <span class="brand-name">New Balance</span>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND FILTER RESULT PANEL - removed, replaced by brand-page below -->
+
+</div><!-- end #main-page -->
+
+<!-- BRAND PAGE (full page replacement) -->
+<div id="brand-page" style="display:none;opacity:0">
+  <div class="brand-page-header">
+    <button class="brand-back-btn" id="brandBackBtn">
+      <i class="ti ti-arrow-left"></i> Back to Home
+    </button>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.1em;color:var(--txt2)" id="brand-header-name"></div>
+    <div style="width:140px"></div>
+  </div>
+  <div class="brand-page-hero">
+    <div class="brand-page-hero-bg"></div>
+    <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:1.2rem">
+      <img id="brand-page-logo" src="" alt="" class="brand-page-logo-hero">
+      <p class="section-tag" id="brand-page-tag">Brand</p>
+      <h2 class="brand-page-title" id="brand-page-title">COLLECTION</h2>
+    </div>
+  </div>
+  <div style="padding:2.5rem 3rem 4rem">
+    <div id="brand-page-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px"></div>
+    <div id="brand-page-empty" style="display:none;text-align:center;padding:5rem 0;color:var(--txt3)">
+      <div style="font-size:4rem;margin-bottom:1rem">👟</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:0.05em;margin-bottom:0.5rem">Coming Soon</div>
+      <p style="font-size:0.85rem">No products from this brand yet. Check back soon!</p>
+    </div>
+  </div>
+</div>
+
+<!-- ALL DROPS PAGE -->
+<div id="all-drops-page" style="display:none;opacity:0">
+  <div class="brand-page-header">
+    <button class="brand-back-btn" id="allDropsBackBtn">
+      <i class="ti ti-arrow-left"></i> Back to Home
+    </button>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:0.1em">ALL DROPS</div>
+    <div style="width:140px"></div>
+  </div>
+  <div class="brand-page-hero">
+    <div class="brand-page-hero-bg"></div>
+    <div style="position:relative;z-index:2">
+      <p class="section-tag">Every Pair, Every Brand</p>
+      <h2 class="brand-page-title">NEW DROPS</h2>
+    </div>
+  </div>
+  <div style="padding:2.5rem 3rem 4rem">
+    <div id="all-drops-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px"></div>
+  </div>
+</div>
+  <div class="features">
+    <div class="feature-item">
+      <span class="feature-icon"><i class="ti ti-shield-check"></i></span>
+      <div class="feature-title">100% Authenticated</div>
+      <div class="feature-desc">Every pair verified by our team of expert authenticators before it ships.</div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon"><i class="ti ti-truck"></i></span>
+      <div class="feature-title">48H Express</div>
+      <div class="feature-desc">Fast dispatch on all in-stock pairs. Track your drop in real time.</div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon"><i class="ti ti-rotate"></i></span>
+      <div class="feature-title">7-Day Returns</div>
+      <div class="feature-desc">Not the right fit? Return unworn pairs within 7 days, no questions asked.</div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-icon"><i class="ti ti-lock"></i></span>
+      <div class="feature-title">Secure Checkout</div>
+      <div class="feature-desc">PCI-compliant payments. Your data stays encrypted, always.</div>
+    </div>
+  </div>
+</div>
+
+<footer id="contact-section">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand bebas">DRIP<span>CULTURE</span></div>
+      <p class="footer-desc">The home of authenticated heat. We source, verify, and deliver the most coveted sneakers in the game — straight to your door.</p>
+      <div class="footer-contact-info">
+        <div class="footer-contact-item">
+          <i class="ti ti-phone"></i>
+          <a href="tel:+213555000000">+213 555 000 000</a>
+        </div>
+        <div class="footer-contact-item">
+          <i class="ti ti-map-pin"></i>
+          <a href="https://maps.google.com/?q=Setif,Algeria" target="_blank">Sétif, Algeria</a>
+        </div>
+      </div>
+      <div class="footer-socials">
+        <a href="https://instagram.com/dripculture" target="_blank" class="social-icon-btn" title="Instagram">
+          <i class="ti ti-brand-instagram"></i>
+        </a>
+        <a href="https://tiktok.com/@dripculture" target="_blank" class="social-icon-btn" title="TikTok">
+          <i class="ti ti-brand-tiktok"></i>
+        </a>
+        <a href="https://t.me/dripculture" target="_blank" class="social-icon-btn" title="Telegram">
+          <i class="ti ti-brand-telegram"></i>
+        </a>
+        <a href="https://facebook.com/dripculture" target="_blank" class="social-icon-btn" title="Facebook">
+          <i class="ti ti-brand-facebook"></i>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="scrollToSection('all-products');return false">New Drops</a></li>
+        <li><a href="#" onclick="scrollToSection('brands-section');return false">Brands</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Info</div>
+      <ul class="footer-links">
+        <li><a href="#">Authentication</a></li>
+        <li><a href="#">Sizing Guide</a></li>
+        <li><a href="#">Shipping — ZR Express</a></li>
+        <li><a href="#">Returns</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 DripCulture. All rights reserved. All pairs authenticated.</div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <div class="cart-title">YOUR BAG</div>
+    <button class="cart-close" id="cartClose"><i class="ti ti-x"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <span class="cart-empty-icon">👟</span>
+      <p>Your bag is empty.<br>Find your next pair.</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total-row">
+      <span class="cart-total-lbl">Total</span>
+      <span class="cart-total-price" id="cartTotal">$0</span>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn">Proceed to Order</button>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" id="modalClose"><i class="ti ti-x"></i></button>
+    <div class="modal-header">
+      <div class="modal-title">COMPLETE YOUR ORDER</div>
+      <div class="modal-subtitle">Fill in your details — we'll confirm via Telegram or phone.</div>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <div class="modal-order-summary" id="modalOrderSummary"></div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" id="fieldFirstName" type="text" placeholder="Youcef">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input class="form-input" id="fieldLastName" type="text" placeholder="Benali">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input class="form-input" id="fieldPhone" type="tel" placeholder="0555 123 456">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Wilaya</label>
+        <select class="form-select" id="fieldWilaya">
+          <option value="">Select your wilaya...</option>
+          <option>01 - Adrar</option><option>02 - Chlef</option><option>03 - Laghouat</option>
+          <option>04 - Oum El Bouaghi</option><option>05 - Batna</option><option>06 - Béjaïa</option>
+          <option>07 - Biskra</option><option>08 - Béchar</option><option>09 - Blida</option>
+          <option>10 - Bouira</option><option>11 - Tamanrasset</option><option>12 - Tébessa</option>
+          <option>13 - Tlemcen</option><option>14 - Tiaret</option><option>15 - Tizi Ouzou</option>
+          <option>16 - Algiers</option><option>17 - Djelfa</option><option>18 - Jijel</option>
+          <option>19 - Sétif</option><option>20 - Saïda</option><option>21 - Skikda</option>
+          <option>22 - Sidi Bel Abbès</option><option>23 - Annaba</option><option>24 - Guelma</option>
+          <option>25 - Constantine</option><option>26 - Médéa</option><option>27 - Mostaganem</option>
+          <option>28 - M'Sila</option><option>29 - Mascara</option><option>30 - Ouargla</option>
+          <option>31 - Oran</option><option>32 - El Bayadh</option><option>33 - Illizi</option>
+          <option>34 - Bordj Bou Arréridj</option><option>35 - Boumerdès</option>
+          <option>36 - El Taref</option><option>37 - Tindouf</option><option>38 - Tissemsilt</option>
+          <option>39 - El Oued</option><option>40 - Khenchela</option><option>41 - Souk Ahras</option>
+          <option>42 - Tipaza</option><option>43 - Mila</option><option>44 - Aïn Defla</option>
+          <option>45 - Naâma</option><option>46 - Aïn Témouchent</option><option>47 - Ghardaïa</option>
+          <option>48 - Relizane</option><option>49 - Timimoun</option><option>50 - Bordj Badji Mokhtar</option>
+          <option>51 - Ouled Djellal</option><option>52 - Béni Abbès</option><option>53 - In Salah</option>
+          <option>54 - In Guezzam</option><option>55 - Touggourt</option><option>56 - Djanet</option>
+          <option>57 - El M'Ghair</option><option>58 - El Menia</option>
+          <option>59 - Aflou</option><option>60 - El Abiodh Sidi Cheikh</option>
+          <option>61 - El Aricha</option><option>62 - El Kantara</option>
+          <option>63 - Barika</option><option>64 - Bou Saâda</option>
+          <option>65 - Bir El Ater</option><option>66 - Ksar El Boukhari</option>
+          <option>67 - Ksar Chellala</option><option>68 - Aïn Oussara</option>
+          <option>69 - Messaad</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Delivery Address</label>
+        <input class="form-input" id="fieldAddress" type="text" placeholder="Street, city, district...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Shoe Size (EU)</label>
+        <select class="form-select" id="fieldSize">
+          <option value="">Select size...</option>
+          <option>36</option><option>37</option><option>38</option><option>39</option>
+          <option>40</option><option>41</option><option>42</option><option>43</option>
+          <option>44</option><option>45</option><option>46</option><option>47</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Delivery Type — via ZR Express</label>
+        <select class="form-select" id="fieldDelivery">
+          <option value="">Choose delivery method...</option>
+          <option value="office">🏢 Office Delivery — +400 DA</option>
+          <option value="home">🏠 Home Delivery — +600 DA</option>
+        </select>
+        <div style="font-size:0.68rem;color:var(--txt3);margin-top:6px;line-height:1.6">
+          <strong style="color:var(--txt2)">Office:</strong> Pick up from nearest ZR Express office &nbsp;|&nbsp;
+          <strong style="color:var(--txt2)">Home:</strong> Delivered straight to your door
+        </div>
+      </div>
+      <button class="submit-order-btn" id="submitOrderBtn">
+        <span class="btn-spinner"></span>
+        <span class="btn-text"><i class="ti ti-send" style="margin-right:8px;vertical-align:-2px"></i>Place Order</span>
+      </button>
+    </div>
+    <div class="success-screen" id="successScreen">
+      <span class="success-icon">✅</span>
+      <div class="success-title">ORDER RECEIVED!</div>
+      <p class="success-msg">Your order has been successfully placed and sent to our team.<br><br>
+        We will <strong>contact you on <span id="successPhone"></span></strong> shortly to confirm your order and arrange delivery via <strong>ZR Express</strong>.<br><br>
+        <span style="font-size:0.78rem;color:var(--txt3)">Please keep your phone reachable. Thank you for shopping with Drip Culture! 🙏</span>
+      </p>
+      <button class="success-close-btn" id="successCloseBtn">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const TELEGRAM_TOKEN = '8636010046:AAEYju2-qzDLkx2EVDiiySCO1xpKSrGt7AE';
+  const TELEGRAM_CHAT_ID = '1396001826';
+
+  // --- CART STATE ---
+  let cart = [];
+
+  function getProductInfo(btn) {
+    const card = btn.closest('.product-card');
+    const brand = card.querySelector('.card-brand')?.textContent || '';
+    const name = card.querySelector('.card-name')?.textContent || '';
+    const priceEl = card.querySelector('.card-price');
+    const priceText = priceEl?.textContent?.replace(/[^0-9]/g, '') || '0';
+    const price = parseInt(priceText);
+    const imgEl = card.querySelector('.card-img-wrap img');
+    const imgSrc = imgEl ? imgEl.src : null;
+    return { brand, name, price, imgSrc, id: brand + '-' + name };
+  }
+
+  function updateCartUI() {
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartEmptyEl = document.getElementById('cartEmpty');
+    const cartFooterEl = document.getElementById('cartFooter');
+    const cartTotalEl = document.getElementById('cartTotal');
+    const cartBtnEl = document.querySelector('.cart-btn');
+
+    if (cart.length === 0) {
+      cartEmptyEl.style.display = 'block';
+      cartFooterEl.style.display = 'none';
+      // clear items except empty
+      Array.from(cartItemsEl.children).forEach(c => { if(c !== cartEmptyEl) c.remove(); });
+    } else {
+      cartEmptyEl.style.display = 'none';
+      cartFooterEl.style.display = 'block';
+      Array.from(cartItemsEl.children).forEach(c => { if(c !== cartEmptyEl) c.remove(); });
+      cart.forEach((item, idx) => {
+        const el = document.createElement('div');
+        el.className = 'cart-item';
+        el.innerHTML = `
+          ${item.imgSrc
+            ? `<img class="cart-item-img" src="${item.imgSrc}" alt="${item.name}">`
+            : `<div class="cart-item-img-placeholder">👟</div>`}
+          <div class="cart-item-info">
+            <div class="cart-item-brand">${item.brand}</div>
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-price">${item.price.toLocaleString()} DA</div>
+          </div>
+          <button class="cart-item-remove" data-idx="${idx}" title="Remove"><i class="ti ti-trash"></i></button>
+        `;
+        cartItemsEl.appendChild(el);
+      });
+      const total = cart.reduce((s, i) => s + i.price, 0);
+      cartTotalEl.textContent = total.toLocaleString() + ' DA';
+    }
+    cartBtnEl.innerHTML = `<i class="ti ti-shopping-bag" style="margin-right:6px;vertical-align:-1px"></i>Bag (${cart.length})`;
+    updateNavCartBtn();
+  }
+
+  function openCart() {
+    document.getElementById('cartOverlay').classList.add('open');
+    document.getElementById('cartSidebar').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCart() {
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.getElementById('cartSidebar').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // --- ADD TO BAG ---
+  document.querySelectorAll('.card-cta').forEach(btn => {
+    if (btn.textContent.trim() === 'Sold Out') return;
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const product = getProductInfo(this);
+      cart.push(product);
+      updateCartUI();
+      const orig = this.textContent;
+      this.textContent = 'Added ✓';
+      this.style.background = '#1a6e3a';
+      setTimeout(() => { this.textContent = orig; this.style.background = ''; }, 1500);
+      openCart();
+    });
+  });
+
+  // Cart open/close - navCartBtn listener already added above
+  document.getElementById('cartClose').addEventListener('click', closeCart);
+  document.getElementById('cartOverlay').addEventListener('click', closeCart);
+
+  // Remove item
+  document.getElementById('cartItems').addEventListener('click', function(e) {
+    const removeBtn = e.target.closest('.cart-item-remove');
+    if (removeBtn) {
+      const idx = parseInt(removeBtn.dataset.idx);
+      cart.splice(idx, 1);
+      updateCartUI();
+    }
+  });
+
+  // --- CHECKOUT → ORDER MODAL ---
+  function getDeliveryFee() {
+    const v = document.getElementById('fieldDelivery')?.value;
+    if (v === 'office') return 400;
+    if (v === 'home') return 600;
+    return 0;
+  }
+
+  function buildOrderSummary() {
+    const el = document.getElementById('modalOrderSummary');
+    const subtotal = cart.reduce((s, i) => s + i.price, 0);
+    const deliveryFee = getDeliveryFee();
+    const total = subtotal + deliveryFee;
+    let html = `<div class="modal-order-summary-title">Order Summary (${cart.length} item${cart.length>1?'s':''})</div>`;
+    cart.forEach(item => {
+      html += `<div class="modal-order-item"><span>${item.brand} — ${item.name}</span><span>${item.price.toLocaleString()} DA</span></div>`;
+    });
+    if (deliveryFee > 0) {
+      const delivType = document.getElementById('fieldDelivery').value === 'office' ? 'Office Delivery' : 'Home Delivery';
+      html += `<div class="modal-order-item"><span>🚚 ${delivType} (ZR Express)</span><span>+${deliveryFee} DA</span></div>`;
+    }
+    html += `<div class="modal-total"><span class="modal-total-lbl">Total</span><span class="modal-total-price">${total.toLocaleString()} DA</span></div>`;
+    el.innerHTML = html;
+  }
+
+  document.getElementById('checkoutBtn').addEventListener('click', function() {
+    closeCart();
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('modalBody').classList.remove('hidden');
+    document.getElementById('successScreen').classList.remove('show');
+    buildOrderSummary();
+  });
+
+  document.getElementById('fieldDelivery')?.addEventListener('change', buildOrderSummary);
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('modalOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+  document.getElementById('successCloseBtn').addEventListener('click', function() {
+    closeModal();
+    cart = [];
+    updateCartUI();
+  });
+
+  // --- SEND TO TELEGRAM ---
+  async function sendToTelegram(orderData) {
+    const itemsText = orderData.items.map(i => `  • ${i.brand} — ${i.name}: ${i.price.toLocaleString()} DA`).join('\n');
+    const message = `🛍️ *NEW ORDER — DRIP CULTURE*\n\n` +
+      `👤 *Customer:* ${orderData.firstName} ${orderData.lastName}\n` +
+      `📞 *Phone:* ${orderData.phone}\n` +
+      `📍 *Wilaya:* ${orderData.wilaya}\n` +
+      `🏠 *Address:* ${orderData.address}\n` +
+      `👟 *Shoe Size:* EU ${orderData.size}\n` +
+      `🚚 *Delivery:* ${orderData.delivery}\n\n` +
+      `🧾 *Items Ordered:*\n${itemsText}\n` +
+      `  • Delivery Fee: +${orderData.deliveryFee} DA\n\n` +
+      `💰 *TOTAL: ${orderData.total.toLocaleString()} DA*\n\n` +
+      `⏰ ${new Date().toLocaleString('fr-DZ', {timeZone:'Africa/Algiers'})}`;
+
+    const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: message, parse_mode: 'Markdown' })
+    });
+    return res.ok;
+  }
+
+  document.getElementById('submitOrderBtn').addEventListener('click', async function() {
+    const firstName = document.getElementById('fieldFirstName').value.trim();
+    const lastName = document.getElementById('fieldLastName').value.trim();
+    const phone = document.getElementById('fieldPhone').value.trim();
+    const wilaya = document.getElementById('fieldWilaya').value;
+    const address = document.getElementById('fieldAddress').value.trim();
+    const size = document.getElementById('fieldSize').value;
+    const delivery = document.getElementById('fieldDelivery').value;
+
+    // Validation
+    const inputs = [
+      { val: firstName, el: 'fieldFirstName' },
+      { val: lastName, el: 'fieldLastName' },
+      { val: phone, el: 'fieldPhone' },
+      { val: wilaya, el: 'fieldWilaya' },
+      { val: address, el: 'fieldAddress' },
+      { val: size, el: 'fieldSize' },
+      { val: delivery, el: 'fieldDelivery' },
+    ];
+    let valid = true;
+    inputs.forEach(({ val, el }) => {
+      const input = document.getElementById(el);
+      if (!val) { input.style.borderColor = 'var(--red)'; valid = false; }
+      else input.style.borderColor = '';
+    });
+    if (!valid) return;
+
+    // Loading state
+    this.classList.add('loading');
+    this.disabled = true;
+
+    const subtotal = cart.reduce((s, i) => s + i.price, 0);
+    const deliveryFee = getDeliveryFee();
+    const total = subtotal + deliveryFee;
+    const deliveryLabel = delivery === 'office' ? 'Office Delivery (ZR Express) +400 DA' : 'Home Delivery (ZR Express) +600 DA';
+    const orderData = { firstName, lastName, phone, wilaya, address, size, delivery: deliveryLabel, items: cart, subtotal, deliveryFee, total };
+
+    try {
+      const ok = await sendToTelegram(orderData);
+      if (ok) {
+        document.getElementById('modalBody').classList.add('hidden');
+        document.getElementById('successScreen').classList.add('show');
+        document.getElementById('successPhone').textContent = phone;
+      } else {
+        alert('Something went wrong. Please try again.');
+      }
+    } catch(err) {
+      alert('Connection error. Please check your internet and try again.');
+    }
+
+    this.classList.remove('loading');
+    this.disabled = false;
+  });
+
+
+
+  // --- UTILITY ---
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+  function openGoogleMaps() {
+    window.open('https://maps.google.com/?q=Sétif,Algeria', '_blank');
+  }
+
+  // Cart btn update
+  function updateNavCartBtn() {
+    document.getElementById('navCartBtn').innerHTML = `<i class="ti ti-shopping-bag" style="margin-right:6px;vertical-align:-1px"></i>Bag (${cart.length})`;
+  }
+  document.getElementById('navCartBtn').addEventListener('click', openCart);
+
+  // --- CAROUSEL ---
+  (function(){
+    const track = document.getElementById('carouselTrack');
+    const prevBtn = document.getElementById('carouselPrev');
+    const nextBtn = document.getElementById('carouselNext');
+    if(!track) return;
+    const cards = Array.from(track.children);
+    function getVisible(){ return Math.floor(track.parentElement.offsetWidth / (300+16)); }
+    const TOTAL = cards.length;
+    let MAX = Math.max(0, TOTAL - getVisible());
+    let pos = 0;
+
+    function cardWidth(){
+      return 300 + 16;
+    }
+
+    function render(animate){
+      MAX = Math.max(0, TOTAL - getVisible());
+      if(pos > MAX) pos = MAX;
+      track.style.transition = animate ? 'transform 0.55s cubic-bezier(0.77,0,0.175,1)' : 'none';
+      track.style.transform = 'translateX(-' + (pos * cardWidth()) + 'px)';
+      prevBtn.disabled = pos <= 0;
+      nextBtn.disabled = pos >= MAX;
+    }
+
+    prevBtn.addEventListener('click', function(){
+      if(pos > 0){ pos--; render(true); }
+    });
+    nextBtn.addEventListener('click', function(){
+      MAX = Math.max(0, TOTAL - getVisible());
+      if(pos < MAX){ pos++; render(true); }
+    });
+    window.addEventListener('resize', function(){ render(false); });
+    render(false);
+  })();
+
+  // --- ALL DROPS PAGE ---
+  const allCardsData = Array.from(document.querySelectorAll('#carouselTrack .product-card')).map(card => ({
+    el: card,
+    brand: card.querySelector('.card-brand')?.textContent?.toLowerCase() || ''
+  }));
+
+  // More products for the all-drops page (includes extra products)
+  const extraProducts = [
+    // EXTRA PRODUCTS WILL BE ADDED HERE
+  ];
+
+  function makeProductCard(data, attachListener) {
+    const div = document.createElement('div');
+    div.className = 'product-card';
+    div.innerHTML = `
+      <div class="card-img-wrap">${data.img ? `<img src="${data.img}" style="width:100%;height:100%;object-fit:cover;">` : `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:0.2em;color:#333">ADD IMAGE</div>`}</div>
+      <div class="card-body">
+        <div class="card-brand">${data.brand}</div>
+        <div class="card-name">${data.name}</div>
+        <div class="card-colorway">${data.colorway}</div>
+        <div class="card-bottom">
+          <div><span class="card-price">${data.price}</span>${data.priceOld ? `<span class="card-price-old">${data.priceOld}</span>` : ''}</div>
+          <button class="card-cta" style="opacity:1;transform:none">Add to Bag</button>
+        </div>
+      </div>`;
+    if (attachListener) {
+      div.querySelector('.card-cta').addEventListener('click', function(e) {
+        e.stopPropagation();
+        const product = getProductInfo(this);
+        cart.push(product); updateCartUI(); updateNavCartBtn();
+        const orig = this.textContent;
+        this.textContent = 'Added ✓'; this.style.background = '#1a6e3a';
+        setTimeout(() => { this.textContent = orig; this.style.background = ''; }, 1500);
+        openCart();
+      });
+    }
+    return div;
+  }
+
+  function cloneCardWithListener(cardEl) {
+    const clone = cardEl.cloneNode(true);
+    const btn = clone.querySelector('.card-cta');
+    if (btn && btn.textContent.trim() !== 'Sold Out') {
+      btn.style.opacity = '1'; btn.style.transform = 'none';
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const product = getProductInfo(this);
+        cart.push(product); updateCartUI(); updateNavCartBtn();
+        const orig = this.textContent;
+        this.textContent = 'Added ✓'; this.style.background = '#1a6e3a';
+        setTimeout(() => { this.textContent = orig; this.style.background = ''; }, 1500);
+        openCart();
+      });
+    }
+    return clone;
+  }
+
+  let savedScrollY = 0;
+
+  function goToAllDrops() {
+    savedScrollY = window.scrollY;
+    const grid = document.getElementById('all-drops-grid');
+    grid.innerHTML = '';
+    allCardsData.forEach(item => grid.appendChild(cloneCardWithListener(item.el)));
+    extraProducts.forEach(p => grid.appendChild(makeProductCard(p, true)));
+    const main = document.getElementById('main-page');
+    const page = document.getElementById('all-drops-page');
+    main.style.opacity = '0';
+    setTimeout(() => {
+      main.style.display = 'none';
+      page.style.display = 'block';
+      window.scrollTo({ top: 0 });
+      setTimeout(() => { page.style.opacity = '1'; }, 20);
+    }, 300);
+  }
+
+  document.getElementById('shopDropBtn').addEventListener('click', goToAllDrops);
+  document.getElementById('allDropsBackBtn').addEventListener('click', () => goToHome(savedScrollY));
+  document.getElementById('viewAllBtn').addEventListener('click', goToAllDrops);
+
+  // --- BRAND MAP ---
+  const brandMap = {
+    nike:       { keywords: ['nike', 'jordan', 'travis scott'], logo: 'https://cdn.freebiesupply.com/logos/thumbs/2x/nike-4-logo.png' },
+    dior:       { keywords: ['dior'], logo: 'https://cdn.freebiesupply.com/logos/large/2x/dior-logo-png-transparent.png' },
+    vans:       { keywords: ['vans'], logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Vans-logo.svg/1280px-Vans-logo.svg.png' },
+    puma:       { keywords: ['puma'], logo: 'https://static.vecteezy.com/system/resources/previews/019/909/585/non_2x/puma-transparent-puma-free-free-png.png' },
+    adidas:     { keywords: ['adidas', 'yeezy'], logo: 'https://upload.wikimedia.org/wikipedia/commons/2/24/Adidas_logo.png' },
+    newbalance: { keywords: ['new balance'], logo: 'https://download.logo.wine/logo/New_Balance/New_Balance-Logo.wine.png' }
+  };
+
+  function goToBrandPage(brandKey, brandName) {
+    savedScrollY = window.scrollY;
+    const info = brandMap[brandKey];
+    const allForBrand = [
+      ...allCardsData.filter(c => info.keywords.some(k => c.brand.includes(k))),
+    ];
+    const extraForBrand = extraProducts.filter(p => info.keywords.some(k => p.brand.toLowerCase().includes(k)));
+
+    const grid = document.getElementById('brand-page-grid');
+    const empty = document.getElementById('brand-page-empty');
+    grid.innerHTML = '';
+
+    if (allForBrand.length === 0 && extraForBrand.length === 0) {
+      grid.style.display = 'none';
+      empty.style.display = 'block';
+    } else {
+      grid.style.display = '';
+      empty.style.display = 'none';
+      allForBrand.forEach(item => grid.appendChild(cloneCardWithListener(item.el)));
+      extraForBrand.forEach(p => grid.appendChild(makeProductCard(p, true)));
+    }
+
+    document.getElementById('brand-page-tag').textContent = brandName + ' Collection';
+    document.getElementById('brand-page-title').textContent = brandName.toUpperCase() + ' COLLECTION';
+    document.getElementById('brand-header-name').textContent = brandName;
+    const logoEl = document.getElementById('brand-page-logo');
+    logoEl.src = info.logo; logoEl.alt = brandName;
+
+    const main = document.getElementById('main-page');
+    const page = document.getElementById('brand-page');
+    main.style.opacity = '0';
+    setTimeout(() => {
+      main.style.display = 'none';
+      page.style.display = 'block';
+      window.scrollTo({ top: 0 });
+      setTimeout(() => { page.style.opacity = '1'; }, 20);
+    }, 300);
+  }
+
+  function goToHome(scrollY = 0) {
+    const main = document.getElementById('main-page');
+    const brandPage = document.getElementById('brand-page');
+    const allDropsPage = document.getElementById('all-drops-page');
+    brandPage.style.opacity = '0';
+    allDropsPage.style.opacity = '0';
+    setTimeout(() => {
+      brandPage.style.display = 'none';
+      allDropsPage.style.display = 'none';
+      main.style.display = 'block';
+      window.scrollTo({ top: scrollY });
+      setTimeout(() => { main.style.opacity = '1'; }, 20);
+    }, 300);
+  }
+
+  document.querySelectorAll('.brand-card').forEach(card => {
+    card.addEventListener('click', function() {
+      goToBrandPage(this.dataset.brand, this.querySelector('.brand-name').textContent);
+    });
+  });
+
+  document.getElementById('brandBackBtn').addEventListener('click', () => goToHome(savedScrollY));
+
+
+</script>
+</body>
+</html>
